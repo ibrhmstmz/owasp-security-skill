@@ -23,11 +23,11 @@ Unzip the package and place the `owasp-security` folder in your Claude Code skil
 
 - **Project-level (this repo only):**
   ```text
-  .claude/skills/owasp-security-skill/
+  .claude/skills/owasp-security/
 
 
 ⚬ Global (all projects):
-  ~/.claude/skills/owasp-security-skill/
+  ~/.claude/skills/owasp-security/
   
 
 **Usage**
