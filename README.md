@@ -85,23 +85,13 @@ Audit results are structured in three clear parts:
 
 **Repository Structure**
 
-owasp-security/
-├── SKILL.md                          # Main router, modes, global rules, and audit commands
-├── README.md                         # Setup and usage guide
-└── references/
-    ├── auth-and-access.md            # Auth, passwords, MFA, passkeys, sessions, JWT, OAuth2, SAML, RBAC, IDOR
-    ├── input-and-injection.md        # Business logic, multi-tenant, SQLi, NoSQL, OS cmd, SSTI, XXE, SSRF, uploads, logging
-    ├── web-and-frontend.md           # XSS, CSP, CSRF, CORS, HTTP headers, React, Next.js, JS/TS, Node, NPM, WebSockets
-    ├── apis-and-arch.md              # REST, GraphQL, gRPC, SOAP, webhooks, microservices, Zero Trust, DB, threat modeling
-    ├── crypto-and-secrets.md         # Encryption, key management, PQC, TLS, HSTS, pinning, secrets, privacy
-    ├── frameworks-mobile.md          # Django, DRF, FastAPI, Laravel, Symfony, Rails, .NET, Java, PHP, C/C++, iOS, Android
-    ├── infra-and-cicd.md             # Docker, Kubernetes, IaC, Cloud, Serverless, CI/CD, GitHub Actions, SBOM
-    ├── ai-and-agents.md              # AI agents, prompt injection, MCP servers, RAG, model ops, AI-assisted coding
-    └── specialized.md                # Automotive, drones, AdTech, AML agent payments, agent execution evidence
+<img width="961" height="296" alt="image" src="https://github.com/user-attachments/assets/6d774212-c4c1-4f96-9295-48850b3fee8e" />
 
 
 **Core Guardrails**
 
 ⚬ Fail closed: Deny access on missing rules, policy errors, timeouts, or failed checks.
+
 ⚬ Session baseline: Target 128+ bits of CSPRNG entropy (64-bit minimum), use __Host- cookies (Secure; HttpOnly; SameSite=Strict; Path=/), and never store tokens in localStorage or sessionStorage.
+
 ⚬ Verify exact values: Whenever exact parameters or compliance baselines matter, the skill names the source OWASP Cheat Sheet so you can confirm against the latest upstream documentation.
