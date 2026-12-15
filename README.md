@@ -1,97 +1,69 @@
-Modular OWASP Cheat Sheet Series security skill for Claude Code with review, scan, harden, and threat-model commands.
+<div align="center">
 
-**# OWASP Security Skill for Claude Code**
+# OWASP Security Skill
 
-A compact, modular security skill for **Claude Code** built from the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) (December 2026).
+**A modular, command-driven security skill package distilled from the OWASP Cheat Sheet Series for Claude Code.**
 
-Instead of loading hundreds of rules into every conversation, this skill splits the guidance into 9 focused reference files. Claude reads only the file(s) needed for your current tech stack and task, keeping context usage low and answers sharp.
+![Claude Code](https://img.shields.io/badge/Claude_Code-Skill-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![OWASP](https://img.shields.io/badge/OWASP-Cheat_Sheet_Series-000000?style=for-the-badge&logo=owasp&logoColor=white)
+![Coverage](https://img.shields.io/badge/Coverage-144_Cheat_Sheets-2ea44f?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-9_Reference_Files-0969da?style=for-the-badge)
 
----
-
-**## Features**
-
-- **Context-friendly structure:** `SKILL.md` acts as a lightweight router to domain-specific `references/*.md` files.
-- **4 interactive modes:** Run targeted security reviews, static scans, config hardening, or STRIDE threat models.
-- **Built-in static checks:** Uses fast `rg` (ripgrep) queries and dependency audit commands before manual code review.
-- **Practical guardrails:** Distinguishes OWASP's strict positions (such as Post-Quantum Cryptography and retiring P-256/ES256) from platform limits (like Apple Secure Enclave).
+</div>
 
 ---
 
-**## Installation**
+## Table of Contents
 
-Unzip the package and place the `owasp-security` folder in your Claude Code skills directory:
+- [Installation](#installation)
+- [Usage & Command Modes](#usage--command-modes)
+- [Structure & Reference Map](#structure--reference-map)
 
-- **Project-level (this repo only):**
-  ```text
-  .claude/skills/owasp-security/
+---
 
+## Installation
 
-⚬ Global (all projects):
-  ~/.claude/skills/owasp-security/
-  
+Place the `owasp-security` directory into your project-level or global Claude Code skills folder:
 
-**Usage**
+| Scope | Directory Path | Behavior |
+| :--- | :--- | :--- |
+| **Project-level** | `.claude/skills/owasp-security/` | Active only within the current repository. |
+| **Global** | `~/.claude/skills/owasp-security/` | Automatically available across all projects. |
 
-**Automatic Mode**
+> [!TIP]
+> After installation, type `/owasp-security` in a Claude Code session to verify that the skill is recognized.
 
-When you write or edit code, Claude automatically applies the matching OWASP rules in the background and only mentions rules that changed a design choice.
+---
 
-**Command Modes**
+## Usage & Command Modes
 
-You can invoke the skill directly with a mode and a target path or topic:
+Claude **automatically triggers** this skill when writing or reviewing code in covered domains, surfacing only rules that affect a design choice. You can also invoke it explicitly with the following modes:
 
-Command	What It Does
-/owasp-security review <path>	Audits files or a git diff against relevant OWASP sheets and reports findings sorted by severity.
-/owasp-security scan [path]	Runs built-in rg static security checks first, then reviews matches in context to filter out false positives.
-/owasp-security harden <path|topic>	Refactors code or configs (Docker, Kubernetes, GitHub Actions, HTTP headers, frameworks) to meet OWASP baselines.
-/owasp-security threat-model <feature>	Builds a concise STRIDE and abuse-case table (concurrent, repeated, or out-of-order calls) with OWASP mitigations.
+| Mode | Example Command | Description |
+| :--- | :--- | :--- |
+| **Review** | `/owasp-security review src/auth/` | Audits target files or git diffs against relevant `references/*.md` rules, sorted by severity (`Critical` to `Low`). |
+| **Scan** | `/owasp-security scan .` | Runs deterministic `rg` (ripgrep) security checks first, then inspects matches in context to filter out false positives. |
+| **Harden** | `/owasp-security harden Dockerfile` | Proactively refactors code or configurations (Docker, Kubernetes, GitHub Actions, HTTP headers, framework settings) to meet OWASP baselines. |
+| **Threat Model** | `/owasp-security threat-model "payment flow"` | Generates a STRIDE + abuse-case table (out-of-order, concurrent, repeated calls) mapped to OWASP sheets. |
 
-**Examples**
+---
 
-/owasp-security review src/auth/
-/owasp-security scan .
-/owasp-security harden Dockerfile
-/owasp-security threat-model "checkout and payment flow"
+## Structure & Reference Map
 
+To minimize context usage, rules are split across modular domain files so Claude loads only the reference(s) relevant to the current task:
 
-What scan and review Check Automatically
+| File / Directory | Coverage & Responsibility |
+| :--- | :--- |
+| `SKILL.md` | Core router, command modes, global guardrails, and quick `rg` audit commands. |
+| `references/auth-and-access.md` | Authentication, sessions, MFA, passkeys, JWT, OAuth2, SAML, RBAC, and IDOR. |
+| `references/input-and-injection.md` | Business logic, multi-tenant, SQLi, NoSQL, OS cmd, SSTI, XXE, deserialization, SSRF, and file uploads. |
+| `references/web-and-frontend.md` | XSS, CSP, CSRF, CORS, HTTP headers, React, Next.js, JS/TS, Node.js, NPM, and WebSockets. |
+| `references/apis-and-arch.md` | REST, GraphQL, gRPC, SOAP, webhooks, microservices, Zero Trust, DB security, and threat modeling. |
+| `references/crypto-and-secrets.md` | Cryptographic storage, key management, PQC, TLS, HSTS, pinning, secrets, and privacy. |
+| `references/frameworks-mobile.md` | Django, DRF, FastAPI, Laravel, Symfony, Rails, .NET, Java, JAAS, PHP, C/C++, iOS, and Android. |
+| `references/infra-and-cicd.md` | Docker, Kubernetes, IaC, AWS/Azure/GCP, Serverless, CI/CD, GitHub Actions, SBOM, and virtual patching. |
+| `references/ai-and-agents.md` | AI agents, prompt injection, MCP servers, RAG, model ops, and secure coding with AI. |
+| `references/specialized.md` | Automotive, drones, AdTech, AML agent payments, and third-party agent execution evidence. |
 
-Before reading files manually, Claude runs targeted rg commands to catch high-signal issues:
-
-1. Injection & Dangerous Sinks: eval(), new Function, dangerouslySetInnerHTML, innerHTML, document.write, child_process.exec(), shell=True, pickle.load, yaml.load(), render_template_string, BinaryFormatter.
-2. Weak Crypto & Randomness: Math.random(), java.util.Random, mt_rand(), md5(), sha1(), AES.MODE_ECB, JWT alg: none, unsafe Json.NET TypeNameHandling.
-3. Permissive Framework & CORS Configs: CORS_ALLOW_ALL_ORIGINS, AllowAnyOrigin, origin: true, ALLOWED_HOSTS *, trust proxy: true, DRF AllowAny / fields = "__all__", Laravel $guarded = [].
-4. Docker & Kubernetes Red Flags: docker.sock, --privileged, allowPrivilegeEscalation: true, runAsRoot, cluster-admin, --no-sandbox.
-5. GitHub Actions Supply-Chain Risks: pull_request_target, secrets: inherit, and unpinned actions using @main, @master, or @v* instead of a full commit SHA.
-6. Exposed Secrets & Env Leaks: AWS access keys (AKIA...), private key blocks, and NEXT_PUBLIC_ secret/token variables.
-
-**Dependency & Lockfile Checks**
-
-Depending on your project, the skill also checks:
-
-⚬ Node.js: npm audit --omit=dev, lockfile presence, and ignore-scripts=true in .npmrc.
-⚬ Python: pip-audit or uv pip check.
-⚬ Containers / IaC: trivy fs . (if installed).
-
-**Review Output Format**
-
-Audit results are structured in three clear parts:
-
-1. Summary: Audited scope and the OWASP cheat sheets applied.
-2. Findings: Grouped by severity (Critical → High → Medium → Low) using:
-   [Severity] file:line — Broken rule (OWASP: <Sheet Name>) → Concrete fix
-   
-3. Quick Wins: Missing baseline security headers, compiler/runtime flags, or CI hardening steps.
-
-**Repository Structure**
-
-<img width="961" height="296" alt="image" src="https://github.com/user-attachments/assets/6d774212-c4c1-4f96-9295-48850b3fee8e" />
-
-
-**Core Guardrails**
-
-⚬ Fail closed: Deny access on missing rules, policy errors, timeouts, or failed checks.
-
-⚬ Session baseline: Target 128+ bits of CSPRNG entropy (64-bit minimum), use __Host- cookies (Secure; HttpOnly; SameSite=Strict; Path=/), and never store tokens in localStorage or sessionStorage.
-
-⚬ Verify exact values: Whenever exact parameters or compliance baselines matter, the skill names the source OWASP Cheat Sheet so you can confirm against the latest upstream documentation.
+> [!NOTE]
+> `scan` and `review` modes perform fastest when `rg` (ripgrep) is installed, and automatically pair with stack-specific dependency auditors such as `npm audit`, `pip-audit`, `uv pip check`, and `trivy`.
