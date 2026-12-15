@@ -21,15 +21,16 @@ This repository consists solely of static Markdown instruction files (`SKILL.md`
 
 **Please do not report security vulnerabilities or unsafe guidance through public GitHub issues.**
 
-Instead, please report them privately using one of the following methods:
+Instead, please submit a private report directly through GitHub:
 
-1. **GitHub Private Vulnerability Reporting (Preferred):** Navigate to the **Security** tab of this repository, select **Advisories**, and click **Report a vulnerability**.
-2. **Email:** Send details to `[your-email@example.com]` with the subject line `[SECURITY] owasp-security-skill: <brief summary>`.
+1. Navigate to the **Security** tab of this repository.
+2. Select **Advisories** in the left sidebar.
+3. Click **Report a vulnerability** to open a private advisory draft.
 
 ### What to Include
 
 - The affected file and line number (e.g., `references/auth-and-access.md`).
-- A description of the issue or inaccurate OWASP rule.
+- A description of the issue, prompt injection risk, or inaccurate OWASP rule.
 - A reference to the relevant [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) page or suggested fix, if available.
 
 ## Response Timeline
