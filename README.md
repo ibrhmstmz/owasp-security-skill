@@ -8,6 +8,7 @@
 ![OWASP](https://img.shields.io/badge/OWASP-Cheat_Sheet_Series-000000?style=for-the-badge&logo=owasp&logoColor=white)
 ![Coverage](https://img.shields.io/badge/Coverage-144_Cheat_Sheets-2ea44f?style=for-the-badge)
 ![Modules](https://img.shields.io/badge/Modules-9_Reference_Files-0969da?style=for-the-badge)
+[![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC_BY--SA_4.0-lightgrey?style=for-the-badge&logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by-sa/4.0/)
 
 </div>
 
@@ -18,6 +19,7 @@
 - [Installation](#installation)
 - [Usage & Command Modes](#usage--command-modes)
 - [Structure & Reference Map](#structure--reference-map)
+- [License & Attribution](#license--attribution)
 
 ---
 
@@ -67,3 +69,13 @@ To minimize context usage, rules are split across modular domain files so Claude
 
 > [!NOTE]
 > `scan` and `review` modes perform fastest when `rg` (ripgrep) is installed, and automatically pair with stack-specific dependency auditors such as `npm audit`, `pip-audit`, `uv pip check`, and `trivy`.
+
+---
+
+## License & Attribution
+
+| Attribute | Details |
+| :--- | :--- |
+| **Upstream Source** | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) |
+| **License** | [Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/) |
+| **Terms** | Derivatives and redistributions must provide appropriate attribution and be distributed under the same CC BY-SA 4.0 license. |
