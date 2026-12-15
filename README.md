@@ -1,6 +1,6 @@
 Modular OWASP Cheat Sheet Series security skill for Claude Code with review, scan, harden, and threat-model commands.
 
-# OWASP Security Skill for Claude Code
+**# OWASP Security Skill for Claude Code**
 
 A compact, modular security skill for **Claude Code** built from the [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) (December 2026).
 
@@ -8,7 +8,7 @@ Instead of loading hundreds of rules into every conversation, this skill splits 
 
 ---
 
-## Features
+**## Features**
 
 - **Context-friendly structure:** `SKILL.md` acts as a lightweight router to domain-specific `references/*.md` files.
 - **4 interactive modes:** Run targeted security reviews, static scans, config hardening, or STRIDE threat models.
@@ -17,7 +17,7 @@ Instead of loading hundreds of rules into every conversation, this skill splits 
 
 ---
 
-## Installation
+**## Installation**
 
 Unzip the package and place the `owasp-security` folder in your Claude Code skills directory:
 
@@ -30,13 +30,13 @@ Unzip the package and place the `owasp-security` folder in your Claude Code skil
   ~/.claude/skills/owasp-security/
   
 
-Usage
+**Usage**
 
-Automatic Mode
+**Automatic Mode**
 
 When you write or edit code, Claude automatically applies the matching OWASP rules in the background and only mentions rules that changed a design choice.
 
-Command Modes
+**Command Modes**
 
 You can invoke the skill directly with a mode and a target path or topic:
 
@@ -46,7 +46,7 @@ Command	What It Does
 /owasp-security harden <path|topic>	Refactors code or configs (Docker, Kubernetes, GitHub Actions, HTTP headers, frameworks) to meet OWASP baselines.
 /owasp-security threat-model <feature>	Builds a concise STRIDE and abuse-case table (concurrent, repeated, or out-of-order calls) with OWASP mitigations.
 
-Examples
+**Examples**
 
 /owasp-security review src/auth/
 /owasp-security scan .
@@ -65,7 +65,7 @@ Before reading files manually, Claude runs targeted rg commands to catch high-si
 5. GitHub Actions Supply-Chain Risks: pull_request_target, secrets: inherit, and unpinned actions using @main, @master, or @v* instead of a full commit SHA.
 6. Exposed Secrets & Env Leaks: AWS access keys (AKIA...), private key blocks, and NEXT_PUBLIC_ secret/token variables.
 
-Dependency & Lockfile Checks
+**Dependency & Lockfile Checks**
 
 Depending on your project, the skill also checks:
 
@@ -73,7 +73,7 @@ Depending on your project, the skill also checks:
 ⚬ Python: pip-audit or uv pip check.
 ⚬ Containers / IaC: trivy fs . (if installed).
 
-Review Output Format
+**Review Output Format**
 
 Audit results are structured in three clear parts:
 
@@ -83,7 +83,7 @@ Audit results are structured in three clear parts:
    
 3. Quick Wins: Missing baseline security headers, compiler/runtime flags, or CI hardening steps.
 
-Repository Structure
+**Repository Structure**
 
 owasp-security/
 ├── SKILL.md                          # Main router, modes, global rules, and audit commands
@@ -100,7 +100,7 @@ owasp-security/
     └── specialized.md                # Automotive, drones, AdTech, AML agent payments, agent execution evidence
 
 
-Core Guardrails
+**Core Guardrails**
 
 ⚬ Fail closed: Deny access on missing rules, policy errors, timeouts, or failed checks.
 ⚬ Session baseline: Target 128+ bits of CSPRNG entropy (64-bit minimum), use __Host- cookies (Secure; HttpOnly; SameSite=Strict; Path=/), and never store tokens in localStorage or sessionStorage.
